@@ -38,6 +38,12 @@ class TradovateClient:
         self._http = session if session is not None else requests.Session()
         self._timeout = timeout
         self._token: str | None = None
+        self._md_token: str | None = None
+
+    @property
+    def md_token(self) -> str | None:
+        """Market data token, used to authorize the market data WebSocket. Set by authenticate()."""
+        return self._md_token
 
     # --- auth -------------------------------------------------------------
 
@@ -55,6 +61,7 @@ class TradovateClient:
         if not token:
             raise TradovateError(f"authentication failed: {data.get('errorText', 'no token returned')}")
         self._token = token
+        self._md_token = data.get("mdAccessToken")
 
     # --- reads ------------------------------------------------------------
 

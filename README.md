@@ -8,7 +8,8 @@ Demo-first MNQ futures trading agent. Not connected to any broker yet.
 mnq_agent/
   risk.py        # pre-trade checks (written)
   config.py      # planned: environment, symbols, limits from a file
-  market_data.py # front-month selection and bar builder (written); live feed planned
+  market_data.py # front-month selection and bar builder (written)
+  market_feed.py # md WebSocket protocol and trade stream (written, not yet run against live demo)
   strategy/      # planned: Signal interface, opening range breakout
   state.py       # planned: positions and PnL, single source of truth
   router.py      # planned: REST orders, cancels, fill tracking

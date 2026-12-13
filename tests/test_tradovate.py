@@ -167,3 +167,10 @@ def test_router_blocks_when_state_and_client_disagree():
     with pytest.raises(RiskRejected, match="mismatch"):
         router.submit_entry(entry(), state(environment="live"))
     assert session.calls == []
+
+
+def test_authenticate_stores_market_data_token():
+    session = FakeSession({"/auth/accesstokenrequest": FakeResponse(payload={"accessToken": "tok", "mdAccessToken": "md-tok"})})
+    client = TradovateClient(CREDS, session=session)
+    client.authenticate()
+    assert client.md_token == "md-tok"
