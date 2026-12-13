@@ -13,7 +13,7 @@ from datetime import datetime, time
 
 @dataclass(frozen=True)
 class RiskLimits:
-    max_contracts: int = 10
+    max_contracts: int = 5
     max_loss_per_trade: float = 150.0  # USD, contracts x stop points x point value
     max_daily_loss: float = 300.0  # USD, checked against realized PnL
     session_start: time = time(9, 30)  # ET

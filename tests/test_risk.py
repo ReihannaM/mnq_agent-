@@ -56,11 +56,11 @@ def test_position_cap_enforced():
     assert check_order(entry(side="sell"), s, LIMITS).approved
 
 
-def test_ten_contracts_allowed_eleven_rejected():
+def test_five_contracts_allowed_six_rejected():
     # Tiny stop keeps dollar risk under the $150 cap; margin set high so only the contract cap binds.
     big_margin = state(available_margin=1_000_000.0)
-    assert check_order(entry(qty=10, stop=1.0), big_margin, LIMITS).approved
-    assert not check_order(entry(qty=11, stop=1.0), big_margin, LIMITS).approved
+    assert check_order(entry(qty=5, stop=1.0), big_margin, LIMITS).approved
+    assert not check_order(entry(qty=6, stop=1.0), big_margin, LIMITS).approved
 
 
 def test_default_per_trade_limit_is_150_dollars():
