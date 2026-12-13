@@ -51,9 +51,26 @@ def test_zero_stop_entry_rejected():
 
 
 def test_position_cap_enforced():
-    s = state(net_position=2)
+    s = state(net_position=10)
     assert not check_order(entry(side="buy"), s, LIMITS).approved
     assert check_order(entry(side="sell"), s, LIMITS).approved
+
+
+def test_ten_contracts_allowed_eleven_rejected():
+    # Tiny stop keeps dollar risk under the $150 cap; margin set high so only the contract cap binds.
+    big_margin = state(available_margin=1_000_000.0)
+    assert check_order(entry(qty=10, stop=1.0), big_margin, LIMITS).approved
+    assert not check_order(entry(qty=11, stop=1.0), big_margin, LIMITS).approved
+
+
+def test_default_per_trade_limit_is_150_dollars():
+    assert RiskLimits().max_loss_per_trade == 150.0
+
+
+def test_dollar_risk_at_limit_allowed_over_limit_rejected():
+    # 1 MNQ x 75 pts x $2 = $150 (allowed); x 75.5 pts = $151 (rejected).
+    assert check_order(entry(stop=75.0), state(), LIMITS).approved
+    assert not check_order(entry(stop=75.5), state(), LIMITS).approved
 
 
 def test_flip_through_zero_counts_as_increase():
